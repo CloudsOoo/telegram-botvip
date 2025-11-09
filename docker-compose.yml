@@ -1,0 +1,23 @@
+version: '3.8'
+
+services:
+  telegram-bot:
+    build: .
+    container_name: telegram-botvip
+    restart: unless-stopped
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./bot.db:/app/bot.db
+      - ./logs:/app/logs
+    env_file:
+      - .env
+    environment:
+      - FLASK_HOST=0.0.0.0
+      - FLASK_PORT=5000
+    networks:
+      - bot-network
+
+networks:
+  bot-network:
+    driver: bridge
